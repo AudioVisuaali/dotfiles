@@ -1,5 +1,6 @@
 return {
 	"williamboman/mason.nvim",
+	event = "VeryLazy",
 	dependencies = {
 		"williamboman/mason-lspconfig.nvim",
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -30,6 +31,7 @@ return {
 				"ts_ls",
 				"html",
 				"cssls",
+				"somesass_ls",
 				"tailwindcss",
 				"rust_analyzer",
 				"lua_ls",

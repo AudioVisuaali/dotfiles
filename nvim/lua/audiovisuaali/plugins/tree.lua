@@ -21,8 +21,7 @@ return {
 				relativenumber = false,
 			},
 			update_focused_file = {
-				enable = true,
-				update_cwd = true,
+				enable = false,
 			},
 			-- change folder arrow icons
 			renderer = {
@@ -56,18 +55,18 @@ return {
 			filters = {
 				dotfiles = false,
 				git_clean = false,
+				git_ignored = true,
 				no_buffer = false,
 				custom = { "node_modules", ".DS_Store" },
-			},
-			git = {
-				ignore = false,
 			},
 		})
 
 		-- set keymaps
 		local keymap = vim.keymap -- for conciseness
 
-		keymap.set("n", "<leader>ee", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file explorer" }) -- toggle file explorer
+		keymap.set("n", "<leader>ee", function()
+			require("nvim-tree.api").tree.toggle({ find_file = true, focus = false })
+		end, { desc = "Toggle file explorer, focused on current file" })
 		keymap.set(
 			"n",
 			"<leader>ef",
@@ -76,5 +75,8 @@ return {
 		) -- toggle file explorer on current file
 		keymap.set("n", "<leader>ec", "<cmd>NvimTreeCollapse<CR>", { desc = "Collapse file explorer" }) -- collapse file explorer
 		keymap.set("n", "<leader>er", "<cmd>NvimTreeRefresh<CR> ", { desc = "Refresh file explorer" }) -- refresh file explorer
+		keymap.set("n", "<leader>ei", function()
+			require("nvim-tree.api").tree.toggle_gitignore_filter()
+		end, { desc = "Toggle gitignored files in file explorer" })
 	end,
 }

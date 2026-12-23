@@ -1,3 +1,15 @@
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt EXTENDED_HISTORY
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_VERIFY
+setopt SHARE_HISTORY
+setopt INC_APPEND_HISTORY
+
+alias n="nvim ."
 alias configzsh="nvim ~/.zshrc"
 alias confignvim='nvim ~/.config/nvim'
 alias dotfiles='nvim ~/.dotfiles'
@@ -26,11 +38,11 @@ cargo() {
 nvm() {
     fnm "$@"
 }
-eval "$(fnm env)"
+eval "$(fnm env --log-level quiet)"
 autoload -U add-zsh-hook
 load-nvmrc() {
   if [[ -f .nvmrc && -r .nvmrc ]]; then
-    fnm use --install-if-missing
+    fnm use --install-if-missing --log-level quiet
   fi
 }
 add-zsh-hook chpwd load-nvmrc
@@ -64,15 +76,4 @@ alias ts='cd ~/srv/ts-playground && nvim .'
 
 eval "$(zoxide init --cmd cd zsh)"
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source ~/powerlevel10k/powerlevel10k.zsh-theme
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

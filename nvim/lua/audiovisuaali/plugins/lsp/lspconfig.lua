@@ -1,8 +1,8 @@
 return {
 	"neovim/nvim-lspconfig",
-	event = { "BufReadPre", "BufNewFile" },
+	event = "VeryLazy",
 	dependencies = {
-		"hrsh7th/nvim-cmp",
+		"williamboman/mason.nvim",
 		"hrsh7th/cmp-nvim-lsp",
 		{ "antosha417/nvim-lsp-file-operations", config = true },
 	},
@@ -118,6 +118,15 @@ return {
 		lspconfig["cssls"].setup({
 			capabilities = capabilities,
 			on_attach = on_attach,
+			filetypes = { "css", "less" },
+		})
+
+		-- configure scss/sass server (handles @use/@forward/@import navigation,
+		-- workspace symbol lookup, SassDoc hover). Kept separate from cssls to
+		-- avoid two clients attaching to the same scss buffer.
+		lspconfig["somesass_ls"].setup({
+			capabilities = capabilities,
+			on_attach = on_attach,
 		})
 
 		-- configure tailwindcss server
@@ -149,7 +158,7 @@ return {
 		lspconfig["emmet_ls"].setup({
 			capabilities = capabilities,
 			on_attach = on_attach,
-			filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less" },
+			filetypes = { "html", "typescriptreact", "javascriptreact" },
 		})
 
 		-- configure rust server

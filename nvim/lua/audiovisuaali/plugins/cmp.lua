@@ -16,6 +16,24 @@ return {
 
 		local lspkind = require("lspkind")
 
+		-- cmp uses this internally just to build completion-menu preview text, not
+		-- to expand snippets (LuaSnip does that). It throws on a lone "$" that
+		-- isn't valid LSP snippet syntax, e.g. CSS/SCSS variables like $primary,
+		-- crashing the completion menu. Fall back to the raw text instead.
+		local snippet_utils = require("cmp.utils.snippet")
+		local parse_snippet = snippet_utils.parse
+		snippet_utils.parse = function(input)
+			local ok, result = pcall(parse_snippet, input)
+			if ok then
+				return result
+			end
+			return setmetatable({}, {
+				__tostring = function()
+					return input
+				end,
+			})
+		end
+
 		-- loads vscode style snippets from installed plugins (e.g. friendly-snippets)
 		require("luasnip.loaders.from_vscode").lazy_load()
 
